@@ -1,0 +1,14 @@
+# Package Managers
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+
+# Miscellaneous
+/static/
+/drizzle/
+/test-results/
+/playwright-report/
+# Vendored Svelte editor references include annotated, non-runnable snippets.
+**/skills/svelte-core-bestpractices/

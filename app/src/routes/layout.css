@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@font-face {
+	font-family: Geist;
+	src: url('/fonts/Geist-Variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Geist Mono';
+	src: url('/fonts/GeistMono-Variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@theme {
+	--font-sans: Geist, system-ui, sans-serif;
+	--font-mono: 'Geist Mono', monospace;
+}
+
+@theme inline {
+	--color-chat: var(--chat);
+	--color-navigation: var(--navigation);
+	--color-raised: var(--raised);
+	--color-rule: var(--rule);
+	--color-ink: var(--ink);
+	--color-secondary: var(--secondary);
+	--color-action: var(--action);
+}
+
+@layer base {
+	:root {
+		color-scheme: dark;
+		--chat: #111113;
+		--navigation: #19191c;
+		--raised: #222225;
+		--rule: #2d2d31;
+		--ink: #f4f4f5;
+		--secondary: #a1a1aa;
+		--action: #b49aff;
+	}
+
+	@media (prefers-color-scheme: light) {
+		:root {
+			color-scheme: light;
+			--chat: #fff;
+			--navigation: #f7f7f8;
+			--raised: #f0f0f2;
+			--rule: #dedee3;
+			--ink: #18181b;
+			--secondary: #656571;
+			--action: #7041d6;
+		}
+	}
+
+	body {
+		background: var(--chat);
+		color: var(--ink);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--action);
+		outline-offset: 3px;
+	}
+
+	:is(a[href], button, summary, select, label[for], input[type='checkbox'], input[type='radio']) {
+		cursor: pointer;
+	}
+
+	:disabled {
+		cursor: not-allowed;
+	}
+}
+
+@layer components {
+	.auth-input {
+		@apply min-h-11 w-full rounded-lg border bg-chat px-3 text-base text-ink;
+		border-color: color-mix(in srgb, var(--secondary) 82%, var(--chat));
+	}
+
+	.auth-input:focus {
+		border-color: var(--action);
+		box-shadow: none;
+	}
+
+	.auth-input:focus-visible {
+		outline: 2px solid var(--action);
+		outline-offset: 2px;
+	}
+
+	.primary-button,
+	.secondary-button {
+		@apply inline-flex min-h-11 items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold;
+	}
+
+	.primary-button {
+		background: var(--action);
+		color: var(--chat);
+	}
+
+	.secondary-button {
+		@apply border border-rule bg-raised text-ink;
+	}
+
+	.secondary-button:hover,
+	.primary-button:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.secondary-button:active,
+	.primary-button:active {
+		box-shadow: inset 0 0 0 2px currentColor;
+	}
+
+	.secondary-button:disabled,
+	.primary-button:disabled {
+		opacity: 0.65;
+		text-decoration: none;
+	}
+}
